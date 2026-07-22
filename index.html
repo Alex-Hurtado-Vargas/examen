@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Hurtado | Desarrollador Web</title>
+
+  <style>
+    :root {
+      --rojo: #d71920;
+      --negro: #111111;
+      --blanco: #ffffff;
+      --gris: #5c5c5c;
+      --dorado: #d4a017;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--negro);
+      background: var(--blanco);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contenedor {
+      width: min(100% - 40px, 960px);
+      margin: auto;
+    }
+
+    header { padding: 26px 0 18px; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .marca {
+      color: var(--rojo);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .enlaces {
+      display: flex;
+      gap: 22px;
+      color: var(--gris);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .enlaces a:hover { color: var(--rojo); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(250px, 390px) 1fr;
+      align-items: center;
+      gap: 58px;
+      padding: 52px 0 68px;
+    }
+
+    .tarjeta-foto {
+      height: 385px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #d9d7d4;
+      box-shadow: 0 14px 30px #00000033;
+    }
+
+    .foto-referencia {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 50%;
+    }
+
+    .etiqueta-foto {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 40px 22px 20px;
+      color: var(--blanco);
+      background: linear-gradient(transparent, #000000e6);
+    }
+
+    .etiqueta-foto strong {
+      display: block;
+      font-size: 21px;
+    }
+
+    .etiqueta-foto span {
+      color: var(--dorado);
+      font-size: 13px;
+    }
+
+    .ceja {
+      color: var(--rojo);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 15px 0;
+      max-width: 560px;
+      font-size: clamp(38px, 5vw, 57px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    h1 em {
+      color: var(--rojo);
+      font-style: normal;
+    }
+
+    .hero p {
+      max-width: 490px;
+      color: var(--gris);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .boton {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 15px 22px;
+      border-radius: 6px;
+      color: var(--blanco);
+      background: var(--rojo);
+      box-shadow: 0 8px 18px #d7192055;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 28px 0;
+      border-top: 1px solid #e6e7ef;
+      border-bottom: 1px solid #e6e7ef;
+    }
+
+    .servicio {
+      display: flex;
+      gap: 14px;
+      padding: 4px 24px;
+    }
+
+    .servicio + .servicio {
+      border-left: 1px solid #e6e7ef;
+    }
+
+    .icono {
+      color: var(--rojo);
+      font-size: 29px;
+    }
+
+    .servicio h2 {
+      margin: 0 0 7px;
+      font-size: 15px;
+    }
+
+    .servicio p {
+      margin: 0;
+      color: var(--gris);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .contacto {
+      max-width: 730px;
+      margin: 65px auto;
+      text-align: center;
+    }
+
+    .contacto h2 {
+      margin: 0 0 9px;
+      font-size: 27px;
+    }
+
+    .contacto > p {
+      margin-bottom: 28px;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    form {
+      padding: 26px;
+      text-align: left;
+      border-radius: 10px;
+      background: var(--blanco);
+      box-shadow: 0 6px 25px #29276013;
+    }
+
+    .fila {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 14px;
+      border: 1px solid #e1e3eb;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    textarea {
+      height: 115px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--blanco);
+      background: var(--rojo);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 25px 0;
+      color: var(--blanco);
+      background: var(--negro);
+      border-top: 4px solid var(--dorado);
+    }
+
+    .pie {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .enlaces { display: none; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 28px;
+      }
+
+      .tarjeta-foto { max-width: 390px; }
+
+      .servicios {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .servicio + .servicio {
+        padding-top: 20px;
+        border-top: 1px solid #e6e7ef;
+        border-left: 0;
+      }
+
+      .fila {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="contenedor">
+    <nav>
+      <a class="marca" href="#inicio">Alex Hurtado</a>
+
+      <div class="enlaces">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero contenedor" id="inicio">
+      <div class="tarjeta-foto">
+        <img class="foto-referencia"
+             src="assets/desarrollador-portada.jpg"
+             alt="Desarrollador trabajando con una computadora portátil">
+
+        <div class="etiqueta-foto">
+          <strong>Alex Hurtado</strong>
+          <span>Desarrollador Web</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="ceja">Desarrollo web</div>
+
+        <h1>
+          Diseño y desarrollo de sitios web
+          <em>modernos y funcionales echos a su gusto.</em>
+        </h1>
+
+        <p>
+          Ayudo a emprendedores y empresas a tener presencia en línea
+          con sitios web rápidos, responsivos y a la medida.
+        </p>
+
+        <a class="boton" href="#contacto">Hablanos de tu proyecto →</a>
+      </div>
+    </section>
+
+    <section class="servicios contenedor" id="servicios">
+      <article class="servicio">
+        <div class="icono">+</div>
+        <div>
+          <h2>Desarrollo Web</h2>
+          <p>Sitios web a medida con las mejores tecnologías.</p>
+        </div>
+      </article>
+
+      <article class="servicio">
+        <div class="icono">@</div>
+        <div>
+          <h2>Diseño moderno</h2>
+          <p>Diseños limpios y enfocados en tu marca.</p>
+        </div>
+      </article>
+
+      <article class="servicio">
+        <div class="icono">*</div>
+        <div>
+          <h2>Optimización</h2>
+          <p>Páginas rápidas y optimizadas para SEO.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="contacto contenedor" id="contacto">
+      <h2>Contacto</h2>
+      <p>Cuéntame sobre tu proyecto y hagámoslo realidad.</p>
+
+      <form>
+        <div class="fila">
+          <input type="text" placeholder="Nombre">
+          <input type="email" placeholder="Correo electrónico">
+        </div>
+
+        <input type="text" placeholder="Asunto">
+        <textarea placeholder="Cuéntame sobre tu proyecto..."></textarea>
+        <button type="button">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <span>© 2026 Alex Hurtado</span>
+      <span>Desarrollador Web</span>
+      <span>Facebook · LinkedIn · Instagram</span>
+    </div>
+  </footer>
+</body>
+</html>
